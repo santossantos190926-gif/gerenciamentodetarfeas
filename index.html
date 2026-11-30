@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow - organize suas tarefas">
+  <title>TaskFlow | Gerenciador de tarefas</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="TaskFlow início">
+        <span class="brand-mark">✓</span>
+        <span>task<span>flow</span></span>
+      </a>
+
+      <div class="sidebar-label">MENU</div>
+      <nav class="nav-menu" aria-label="Navegação principal">
+        <button class="nav-item active" type="button" data-cy="nav-all" data-filter="all">
+          <span class="nav-icon">▦</span> Todas as tarefas
+        </button>
+        <button class="nav-item" type="button" data-cy="nav-pending" data-filter="pending">
+          <span class="nav-icon">◷</span> Pendentes
+        </button>
+        <button class="nav-item" type="button" data-cy="nav-completed" data-filter="completed">
+          <span class="nav-icon">✓</span> Concluídas
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon">✦</span>
+          <strong>Um passo de cada vez.</strong>
+          <p>Organize suas tarefas e acompanhe seu progresso.</p>
+        </div>
+        <div class="sidebar-version">TASKFLOW · VERSÃO 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">SEU ESPAÇO DE ORGANIZAÇÃO</div>
+          <h1>Minhas tarefas</h1>
+          <p class="page-subtitle">Planeje seu dia. Faça acontecer.</p>
+        </div>
+        <div class="date-chip"><span>◷</span> <span id="today-label"></span></div>
+      </header>
+
+      <section class="stats-grid" aria-label="Resumo das tarefas">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Total de tarefas</span><span class="stat-symbol purple">▦</span></div>
+          <strong class="stat-number" data-cy="stat-total">0</strong>
+          <span class="stat-foot">Tarefas cadastradas</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Pendentes</span><span class="stat-symbol orange">◷</span></div>
+          <strong class="stat-number" data-cy="stat-pending">0</strong>
+          <span class="stat-foot">Aguardando conclusão</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Concluídas</span><span class="stat-symbol green">✓</span></div>
+          <strong class="stat-number" data-cy="stat-completed">0</strong>
+          <span class="stat-foot">Tarefas finalizadas</span>
+        </article>
+      </section>
+
+      <section class="task-panel">
+        <div class="panel-heading">
+          <div>
+            <h2 id="list-heading">Todas as tarefas</h2>
+            <p>Gerencie suas atividades em um só lugar.</p>
+          </div>
+          <span class="task-count" data-cy="visible-count">0 tarefas</span>
+        </div>
+
+        <form class="task-form" data-cy="task-form" novalidate>
+          <div class="form-title-row">
+            <label for="task-title">Título da tarefa <span class="required">*</span></label>
+            <span class="form-hint">Obrigatório</span>
+          </div>
+          <input id="task-title" data-cy="task-title" type="text" maxlength="100" placeholder="Ex.: Estudar para a prova de programação">
+          <div class="field-error" data-cy="title-error" role="alert"></div>
+
+          <label for="task-description">Descrição <span class="optional">(opcional)</span></label>
+          <textarea id="task-description" data-cy="task-description" rows="2" placeholder="Adicione detalhes sobre essa tarefa..."></textarea>
+
+          <div class="form-grid">
+            <div>
+              <label for="task-priority">Prioridade</label>
+              <select id="task-priority" data-cy="task-priority">
+                <option value="low">Baixa</option>
+                <option value="medium" selected>Média</option>
+                <option value="high">Alta</option>
+              </select>
+            </div>
+            <div>
+              <label for="task-due-date">Data de vencimento</label>
+              <input id="task-due-date" data-cy="task-due-date" type="date">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit" data-cy="submit-task">
+              <span>＋</span> <span data-cy="submit-label">Adicionar tarefa</span>
+            </button>
+            <button class="button button-ghost hidden" type="button" data-cy="cancel-edit">Cancelar edição</button>
+          </div>
+        </form>
+
+        <div class="list-toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input type="search" data-cy="search-input" placeholder="Pesquisar pelo título...">
+          </div>
+          <div class="filter-caption">Exibindo: <strong data-cy="current-filter">Todas</strong></div>
+        </div>
+
+        <div class="task-list" data-cy="task-list" aria-live="polite">
+          <div class="empty-state" data-cy="empty-state">
+            <span class="empty-icon">✦</span>
+            <strong>Nenhuma tarefa por aqui</strong>
+            <p>Adicione sua primeira tarefa para começar.</p>
+          </div>
+        </div>
+      </section>
+      <footer class="footer">TaskFlow <span>·</span> Organização simples, resultados melhores.</footer>
+    </main>
+  </div>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
